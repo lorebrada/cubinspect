@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cubinspect"
+version = "0.1.0"
+description = "Read NVIDIA CUDA binaries without the CUDA toolkit: cubins, fatbins, kernel resources and occupancy."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Lorenzo Bradanini" }]
+requires-python = ">=3.10"
+dependencies = []
+keywords = ["cuda", "cubin", "fatbin", "elf", "gpu", "occupancy"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Compilers",
+    "Topic :: Software Development :: Debuggers",
+]
+
+[project.optional-dependencies]
+zstd = ["zstandard"]
+dev = ["pytest", "ruff", "zstandard"]
+
+[project.scripts]
+cubinspect = "cubinspect.cli:main"
+
+[project.urls]
+Repository = "https://github.com/lorebrada/cubinspect"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]

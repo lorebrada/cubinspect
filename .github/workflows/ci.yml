@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -e ".[dev]"
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: pytest -q -rs
+
+  against-cuobjdump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: NVIDIA's compilers and cuobjdump from PyPI (no GPU needed)
+        run: pip install -e ".[dev]" nvidia-cuda-nvcc nvidia-cuda-cuobjdump nvidia-cuda-cccl
+      - name: Compile the corpus for sm_75 to sm_120a and compare with cuobjdump and cuda_occupancy.h
+        run: pytest -q -rs tests/test_against_cuobjdump.py tests/test_occupancy.py
