@@ -42,7 +42,7 @@ for item in cubinspect.load("libsomething.so"):
             print(item.cubin.arch, k.name, k.registers, k.shared, k.max_threads)
 
 dev = cubinspect.DEVICES["9.0"]
-print(cubinspect.occupancy.calculate(dev, block_size=256, registers=64).fraction)   # 0.5
+print(cubinspect.occupancy.calculate(dev, block_size=256, registers=64).fraction)  # 0.5
 ```
 
 ## What is in a CUDA binary
